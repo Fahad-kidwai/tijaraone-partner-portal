@@ -37,12 +37,10 @@ export async function DELETE(req: Request, { params }: { params: { id: string } 
       select: { id: true, clientId: true, partnerId: true, stage: true },
     });
     const { count } = await prisma.lead.deleteMany({
-      where: { id: params.id, commissionStatus: { not: "PAID" } },
+      where: { id: params.id },
     });
     if (count === 0) {
-      const existing = await prisma.lead.findUnique({ where: { id: params.id }, select: { id: true } });
-      if (!existing) return apiError(404, "NOT_FOUND", "Client not found.");
-      return apiError(409, "LEAD_PAID_LOCKED", "Paid clients can't be deleted");
+      return apiError(404, "NOT_FOUND", "Client not found.");
     }
     logEvent("lead.deleted", {
       leadId: snap!.id,

@@ -29,7 +29,6 @@ export function DeleteLeadButton({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const paid = commissionStatus === "PAID";
-  const paidTitle = "Paid clients can't be deleted";
 
   async function onConfirm() {
     setBusy(true);
@@ -56,25 +55,18 @@ export function DeleteLeadButton({
     variant === "icon" ? (
       <button
         type="button"
-        disabled={paid}
-        title={paid ? paidTitle : "Delete client"}
-        aria-label={paid ? paidTitle : "Delete client"}
+        title="Delete client"
+        aria-label="Delete client"
         onClick={(e) => {
           e.stopPropagation();
-          if (!paid) setOpen(true);
+          setOpen(true);
         }}
-        className="inline-flex items-center justify-center p-2 rounded-full text-rose-600 hover:bg-rose-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+        className="inline-flex items-center justify-center p-2 rounded-full text-rose-600 hover:bg-rose-50 cursor-pointer"
       >
         <Trash2 className="w-4 h-4" />
       </button>
     ) : (
-      <Button
-        type="button"
-        variant="danger"
-        disabled={paid}
-        title={paid ? paidTitle : undefined}
-        onClick={() => setOpen(true)}
-      >
+      <Button type="button" variant="danger" onClick={() => setOpen(true)}>
         <Trash2 className="w-4 h-4" /> Delete client
       </Button>
     );
@@ -84,8 +76,12 @@ export function DeleteLeadButton({
       {trigger}
       <ConfirmDialog
         open={open}
-        title="Delete client?"
-        message={`${clientName} · ${clientId}. This permanently removes the client and its history. This can't be undone.`}
+        title={paid ? "Delete paid client?" : "Delete client?"}
+        message={
+          paid
+            ? `${clientName} · ${clientId}. Commission is already paid. This permanently removes the client and its history. This can't be undone.`
+            : `${clientName} · ${clientId}. This permanently removes the client and its history. This can't be undone.`
+        }
         confirmLabel={busy ? "Deleting…" : "Delete"}
         onCancel={() => {
           if (!busy) {
