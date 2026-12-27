@@ -104,7 +104,7 @@ async function MyClientsContent({
         </select>
         <button
           type="submit"
-          className="rounded-full bg-[#0A1128] text-white px-5 py-2.5 text-sm font-bold hover:bg-[#004DD9] transition-colors cursor-pointer min-h-[44px]"
+          className="rounded-full bg-[#011550] text-white px-5 py-2.5 text-sm font-bold hover:bg-[#004DD9] transition-colors cursor-pointer min-h-[44px]"
         >
           Filter
         </button>

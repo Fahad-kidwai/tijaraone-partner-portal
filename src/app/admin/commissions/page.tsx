@@ -49,7 +49,7 @@ export default async function CeoCommissionsPage({
         </div>
         <a
           href={`/api/admin/export/commissions.csv${exportQs ? `?${exportQs}` : ""}`}
-          className="inline-flex items-center gap-2 rounded-full bg-[#0A1128] text-white px-5 py-2.5 text-sm font-bold hover:bg-[#004DD9] transition-colors min-h-[44px]"
+          className="inline-flex items-center gap-2 rounded-full bg-[#011550] text-white px-5 py-2.5 text-sm font-bold hover:bg-[#004DD9] transition-colors min-h-[44px]"
         >
           <Download className="w-4 h-4" /> Export CSV
         </a>
@@ -79,7 +79,7 @@ export default async function CeoCommissionsPage({
             key={tab.label}
             href={`/admin/commissions?status=${tab.value}`}
             className={`rounded-full px-4 py-2 text-sm font-bold border min-h-[44px] inline-flex items-center ${
-              (status ?? "") === tab.value ? "bg-[#0A1128] text-white border-[#0A1128]" : "bg-white text-slate-600 border-slate-200 hover:border-[#0052FF]"
+              (status ?? "") === tab.value ? "bg-[#011550] text-white border-[#011550]" : "bg-white text-slate-600 border-slate-200 hover:border-[#0052FF]"
             }`}
           >
             {tab.label}
@@ -117,7 +117,7 @@ export default async function CeoCommissionsPage({
         />
         <button
           type="submit"
-          className="rounded-full bg-[#0A1128] text-white px-5 py-2.5 text-sm font-bold hover:bg-[#004DD9] transition-colors cursor-pointer min-h-[44px]"
+          className="rounded-full bg-[#011550] text-white px-5 py-2.5 text-sm font-bold hover:bg-[#004DD9] transition-colors cursor-pointer min-h-[44px]"
         >
           Filter
         </button>

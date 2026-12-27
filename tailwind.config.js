@@ -14,7 +14,7 @@ module.exports = {
           sky: "#1F83F5",
           cyan: "#5FE7FD",
           lime: "#CEF75B",
-          dark: "#0A1128",
+          dark: "#011550",
         }
       },
     },

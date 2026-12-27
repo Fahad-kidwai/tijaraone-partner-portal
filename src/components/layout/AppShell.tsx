@@ -44,7 +44,7 @@ export function AppShell({
     nav[0].label;
   return (
     <div className="min-h-screen bg-[#F4F7FC] text-slate-800 flex">
-      <aside className="hidden md:flex w-60 shrink-0 flex-col bg-[#0A1128] text-slate-200 min-h-screen sticky top-0">
+      <aside className="hidden md:flex w-60 shrink-0 flex-col bg-[#011550] text-slate-200 min-h-screen sticky top-0">
         <div className="px-5 py-6 flex items-center gap-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/tijaraone_logo_white_tight.png" alt="TijaraOne" className="h-7 w-auto object-contain" />
@@ -101,7 +101,7 @@ export function AppShell({
       </aside>
 
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-20 bg-[#0A1128] text-white px-4 py-3 flex items-center justify-between gap-3">
+        <header className="sticky top-0 z-20 bg-[#011550] text-white px-4 py-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -119,7 +119,7 @@ export function AppShell({
       </div>
 
       <nav
-        className="md:hidden fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-[#0A1128] pb-[env(safe-area-inset-bottom)]"
+        className="md:hidden fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-[#011550] pb-[env(safe-area-inset-bottom)]"
         aria-label="Main"
       >
         <ul

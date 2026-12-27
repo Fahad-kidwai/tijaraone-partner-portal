@@ -140,7 +140,7 @@ export function CeoLeadsList({ leads }: { leads: CeoLeadRow[] }) {
 
       {drawer && (
         <div className="fixed inset-0 z-40 flex justify-end" role="dialog" aria-modal="true">
-          <div className="absolute inset-0 bg-[#0A1128]/60" onClick={() => setDrawer(null)} />
+          <div className="absolute inset-0 bg-[#011550]/60" onClick={() => setDrawer(null)} />
           <div className="relative w-full max-w-lg bg-[#F4F7FC] h-full overflow-y-auto shadow-2xl p-6">
             <button
               type="button"

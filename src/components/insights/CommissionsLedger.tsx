@@ -164,7 +164,7 @@ export function CommissionsLedger({ rows }: { rows: CommissionRow[] }) {
 
       {paying && (
         <div className="fixed inset-0 z-50 flex items-center justify-center px-4" role="dialog" aria-modal="true" aria-label="Mark commission paid">
-          <div className="absolute inset-0 bg-[#0A1128]/60" onClick={() => setPaying(null)} />
+          <div className="absolute inset-0 bg-[#011550]/60" onClick={() => setPaying(null)} />
           <div className="relative bg-white rounded-[24px] shadow-xl w-full max-w-sm p-6">
             <h2 className="text-base font-extrabold text-[#011550]">Mark commission paid</h2>
             <p className="mt-1 text-sm text-slate-500">

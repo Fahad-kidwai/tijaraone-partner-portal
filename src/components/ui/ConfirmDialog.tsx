@@ -50,7 +50,7 @@ export function ConfirmDialog({
       )}
       {open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center px-4" role="dialog" aria-modal="true" aria-label={title}>
-          <div className="absolute inset-0 bg-[#0A1128]/60" onClick={close} />
+          <div className="absolute inset-0 bg-[#011550]/60" onClick={close} />
           <div className="relative bg-white rounded-[24px] shadow-xl w-full max-w-sm p-6 text-left" dir="ltr">
             <h2 className="text-base font-extrabold text-[#011550]">{title}</h2>
             {message && <p className="mt-2 text-sm text-slate-600 leading-relaxed">{message}</p>}

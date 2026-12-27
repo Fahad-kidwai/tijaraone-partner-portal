@@ -16,7 +16,7 @@
 - `src/lib/translations.ts` — 445 lines, `en`/`ar`/`ru` dictionaries keyed to the old UI (old statuses, old services). Deleted for v1 (Q4: English-only, §11).
 - `.env.local` contains only `VERCEL_OIDC_TOKEN` (created by Vercel CLI). No application secrets exist yet. `.gitignore` already ignores `.env*` except `.env.example` — good.
 - `public/images/**` contains a large number of heavy, mostly unreferenced assets (bank logos, freezone logos, hero photos, reference screenshots). Only a handful are actually used (skyline login background, TijaraOne logos). Audit before deleting (§1).
-- Brand tokens in `tailwind.config.js`: `brand.blue #2114BF`, `royal #004DD9`, `sky #1F83F5`, `cyan #5FE7FD`, `lime #CEF75B`, `dark #0A1128`. Login additionally uses hard-coded `#0052FF`/`#011550` inline. These are kept as the visual identity (§8).
+- Brand tokens in `tailwind.config.js`: `brand.blue #2114BF`, `royal #004DD9`, `sky #1F83F5`, `cyan #5FE7FD`, `lime #CEF75B`, `dark #011550`. Login additionally uses hard-coded `#0052FF`/`#011550` inline. These are kept as the visual identity (§8).
 
 ---
 

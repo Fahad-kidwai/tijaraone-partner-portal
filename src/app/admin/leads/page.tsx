@@ -104,7 +104,7 @@ async function CeoLeadsContent({
               key={chip.label}
               href={`/admin/leads?stage=${chip.stage}`}
               className={`rounded-full px-4 py-2 text-sm font-bold border min-h-[44px] inline-flex items-center ${
-                active ? "bg-[#0A1128] text-white border-[#0A1128]" : "bg-white text-slate-600 border-slate-200 hover:border-[#0052FF]"
+                active ? "bg-[#011550] text-white border-[#011550]" : "bg-white text-slate-600 border-slate-200 hover:border-[#0052FF]"
               }`}
             >
               {chip.label}
@@ -155,7 +155,7 @@ async function CeoLeadsContent({
         </select>
         <button
           type="submit"
-          className="rounded-full bg-[#0A1128] text-white px-5 py-2.5 text-sm font-bold hover:bg-[#004DD9] transition-colors cursor-pointer min-h-[44px]"
+          className="rounded-full bg-[#011550] text-white px-5 py-2.5 text-sm font-bold hover:bg-[#004DD9] transition-colors cursor-pointer min-h-[44px]"
         >
           Filter
         </button>
