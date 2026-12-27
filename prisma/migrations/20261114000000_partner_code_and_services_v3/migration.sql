@@ -14,12 +14,14 @@ SET "partnerCode" = 'TOS-P' || lpad(ordered.n::text, 4, '0')
 FROM ordered
 WHERE u.id = ordered.id;
 
+-- A sequence cannot be set to 0, so an empty database (no partners yet) starts at 1 via is_called = false.
 SELECT setval(
   'partner_code_seq',
-  COALESCE(
-    (SELECT MAX(CAST(substring("partnerCode" FROM 6) AS bigint)) FROM "User" WHERE "partnerCode" IS NOT NULL),
-    0
-  )
+  GREATEST(
+    COALESCE((SELECT MAX(CAST(substring("partnerCode" FROM 6) AS bigint)) FROM "User" WHERE "partnerCode" IS NOT NULL), 0),
+    1
+  ),
+  EXISTS (SELECT 1 FROM "User" WHERE "partnerCode" IS NOT NULL)
 );
 
 CREATE UNIQUE INDEX "User_partnerCode_key" ON "User"("partnerCode");
