@@ -1,13 +1,22 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check, Copy, Loader2 } from "lucide-react";
 import { Button } from "../ui/Button";
 import { FormField, Input, Select, Textarea } from "../ui/fields";
 import { computeCommissionAmount, formatAed, DEFAULT_COMMISSION_PERCENT } from "@/lib/leads/commission";
 import { LEAD_STAGES, LEAD_STAGE_LABELS } from "@/lib/schemas";
-import { SERVICES, SERVICE_CODES, type ServiceCode } from "@/lib/services";
+import { SERVICES, SERVICE_CODES, serviceAbbr, type ServiceCode } from "@/lib/services";
+
+/** Keep the numeric suffix when the service (and its two-letter code) changes. */
+function clientIdForService(current: string, serviceType: ServiceCode): string {
+  const abbr = serviceAbbr(serviceType);
+  if (!abbr) return current;
+  const match = current.match(/^(TOS-)[A-Z]{2}(-C\d+)$/);
+  if (!match) return current;
+  return `${match[1]}${abbr}${match[2]}`;
+}
 
 export interface ActivePartnerOption {
   id: string;
@@ -16,9 +25,17 @@ export interface ActivePartnerOption {
   partnerCode: string | null;
 }
 
-export function CreateTokenForm({ partners }: { partners: ActivePartnerOption[] }) {
+export function CreateTokenForm({
+  partners,
+  suggestedClientId,
+}: {
+  partners: ActivePartnerOption[];
+  suggestedClientId: string;
+}) {
   const router = useRouter();
   const [partnerId, setPartnerId] = useState(partners[0]?.id ?? "");
+  const [clientId, setClientId] = useState(suggestedClientId);
+  const [clientIdEdited, setClientIdEdited] = useState(false);
   const [clientName, setClientName] = useState("");
   const [serviceType, setServiceType] = useState<ServiceCode>(SERVICE_CODES[0]);
   const [totalAmount, setTotalAmount] = useState("");
@@ -30,6 +47,10 @@ export function CreateTokenForm({ partners }: { partners: ActivePartnerOption[] 
   const [fields, setFields] = useState<Record<string, string>>({});
   const [created, setCreated] = useState<{ id: string; clientId: string } | null>(null);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!clientIdEdited) setClientId(clientIdForService(suggestedClientId, serviceType));
+  }, [suggestedClientId, serviceType, clientIdEdited]);
 
   const preview = useMemo(() => {
     try {
@@ -51,6 +72,7 @@ export function CreateTokenForm({ partners }: { partners: ActivePartnerOption[] 
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           partnerId,
+          clientId,
           clientName,
           serviceType,
           totalAmount,
@@ -100,6 +122,8 @@ export function CreateTokenForm({ partners }: { partners: ActivePartnerOption[] 
             variant="secondary"
             onClick={() => {
               setCreated(null);
+              setClientId(clientIdForService(suggestedClientId, serviceType));
+              setClientIdEdited(false);
               setClientName("");
               setTotalAmount("");
               setCommissionPercent(DEFAULT_COMMISSION_PERCENT);
@@ -131,11 +155,37 @@ export function CreateTokenForm({ partners }: { partners: ActivePartnerOption[] 
           ))}
         </Select>
       </FormField>
+      <FormField label="Client ID" htmlFor="ct-client-id" error={fields.clientId}>
+        <Input
+          id="ct-client-id"
+          value={clientId}
+          onChange={(e) => {
+            setClientIdEdited(true);
+            setClientId(e.target.value.toUpperCase());
+          }}
+          maxLength={20}
+          required
+          autoCapitalize="characters"
+          className="uppercase"
+          placeholder={suggestedClientId}
+        />
+        <p className="text-xs font-medium text-slate-500">
+          Auto-suggested. You can change it; it must be unique and can&apos;t be changed later.
+        </p>
+      </FormField>
       <FormField label="Client name" htmlFor="ct-client" error={fields.clientName}>
         <Input id="ct-client" value={clientName} onChange={(e) => setClientName(e.target.value)} maxLength={120} required />
       </FormField>
       <FormField label="Service" htmlFor="ct-service" error={fields.serviceType}>
-        <Select id="ct-service" value={serviceType} onChange={(e) => setServiceType(e.target.value as ServiceCode)}>
+        <Select
+          id="ct-service"
+          value={serviceType}
+          onChange={(e) => {
+            const next = e.target.value as ServiceCode;
+            setServiceType(next);
+            if (!clientIdEdited) setClientId(clientIdForService(clientId, next));
+          }}
+        >
           {SERVICES.map((s) => (
             <option key={s.code} value={s.code}>
               {s.label}

@@ -90,9 +90,19 @@ export const updatePartnerSchema = z
   .strict();
 
 // --- Clients / Leads (CEO create; partners are read-only) ---
+const optionalClientIdSchema = z
+  .string()
+  .trim()
+  .toUpperCase()
+  .transform((v) => (v === "" ? undefined : v))
+  .refine((v) => v === undefined || /^[A-Z0-9][A-Z0-9-]{2,19}$/.test(v), {
+    message: "Client ID must be 3–20 characters (letters, digits, hyphen)",
+  });
+
 export const createLeadSchema = z
   .object({
     partnerId: z.string().trim().min(1).max(40),
+    clientId: optionalClientIdSchema.optional(),
     clientName: z.string().trim().min(1, "Client name is required").max(120),
     serviceType: z.enum(SERVICE_CODES),
     totalAmount: totalAmountSchema,

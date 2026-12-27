@@ -1,7 +1,7 @@
 /** Ordered catalog of CEO-selectable services (single source of truth). */
 export const SERVICES = [
-  { code: "MAINLAND_COMPANY_FORMATION", label: "Mainland Company Formation", abbr: "MC" },
-  { code: "FREEZONE_COMPANY_FORMATION", label: "Freezone Company Formation", abbr: "FC" },
+  { code: "MAINLAND_COMPANY_FORMATION", label: "Mainland Company Formation", abbr: "BUS" },
+  { code: "FREEZONE_COMPANY_FORMATION", label: "Freezone Company Formation", abbr: "BUS" },
   { code: "BRANDING_SERVICES", label: "Branding Services", abbr: "BS" },
   { code: "WEBSITE_DEVELOPMENT", label: "Website Development", abbr: "WD" },
   { code: "VAT_REGISTRATION", label: "VAT Registration", abbr: "VR" },

@@ -2,7 +2,9 @@ import React from "react";
 import Link from "next/link";
 import { requirePageRole } from "@/lib/auth/pageGuard";
 import { listCeoLeads } from "@/lib/leads/service";
+import { nextClientId } from "@/lib/leads/clientId";
 import { listPartners } from "@/lib/partners/service";
+import { prisma } from "@/lib/db";
 import { LEAD_STAGES } from "@/lib/schemas";
 import { SERVICE_CODES, SERVICES } from "@/lib/services";
 import { Card } from "@/components/ui/Card";
@@ -50,7 +52,7 @@ async function CeoLeadsContent({
     ? (searchParams.serviceType as (typeof SERVICE_CODES)[number])
     : undefined;
 
-  const [result, partners] = await Promise.all([
+  const [result, partners, suggestedClientId] = await Promise.all([
     listCeoLeads(actor, {
       q: searchParams.q,
       stage,
@@ -60,6 +62,7 @@ async function CeoLeadsContent({
       pageSize: 20,
     }),
     listPartners(actor, { includeInactive: false, page: 1, pageSize: 50 }),
+    nextClientId(prisma, SERVICE_CODES[0]),
   ]);
   const totalPages = Math.max(1, Math.ceil(result.total / result.pageSize));
   const base = `/admin/leads?q=${encodeURIComponent(searchParams.q ?? "")}&stage=${stage ?? ""}&serviceType=${serviceType ?? ""}&partnerId=${searchParams.partnerId ?? ""}`;
@@ -86,7 +89,10 @@ async function CeoLeadsContent({
       {showCreate && (
         <Card className="mt-5 p-6">
           <h2 className="text-base font-extrabold text-[#011550] mb-4">Create client</h2>
-          <CreateTokenForm partners={partners.data.filter((p) => p.isActive)} />
+          <CreateTokenForm
+            partners={partners.data.filter((p) => p.isActive)}
+            suggestedClientId={suggestedClientId}
+          />
         </Card>
       )}
 

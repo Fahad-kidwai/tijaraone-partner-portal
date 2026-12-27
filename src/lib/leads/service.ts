@@ -106,6 +106,7 @@ async function notifyPartner(
 
 export interface CreateLeadServiceInput {
   partnerId: string;
+  clientId?: string;
   clientName: string;
   serviceType: Lead["serviceType"];
   totalAmount: string;
@@ -138,9 +139,11 @@ export async function createLead(
   const commissionStatus = commissionStatusForStage(stage);
   const completedAt = stage === "COMPLETED" ? now : null;
 
+  const typedClientId = input.clientId?.trim().toUpperCase() || undefined;
+  const maxAttempts = typedClientId ? 1 : CLIENT_ID_MAX_ATTEMPTS;
   let lead: Lead | null = null;
-  for (let attempt = 0; attempt < CLIENT_ID_MAX_ATTEMPTS; attempt++) {
-    const clientId = await nextClientId(db, input.serviceType);
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    const clientId = typedClientId ?? (await nextClientId(db, input.serviceType));
     try {
       lead = await db.$transaction(async (tx) => {
         const created = await tx.lead.create({
@@ -166,7 +169,14 @@ export async function createLead(
       });
       break;
     } catch (error) {
-      if (isClientIdUniqueViolation(error) && attempt < CLIENT_ID_MAX_ATTEMPTS - 1) continue;
+      if (isClientIdUniqueViolation(error)) {
+        if (typedClientId) {
+          throw new ServiceError(409, "CONFLICT", "This Client ID is already in use.", {
+            clientId: "This Client ID is already in use",
+          });
+        }
+        if (attempt < maxAttempts - 1) continue;
+      }
       throw error;
     }
   }
