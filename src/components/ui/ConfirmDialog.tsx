@@ -14,6 +14,7 @@ export function ConfirmDialog({
   open: controlledOpen,
   onCancel,
   busy: controlledBusy,
+  confirmDisabled,
   children,
 }: {
   triggerLabel?: string;
@@ -25,6 +26,8 @@ export function ConfirmDialog({
   open?: boolean;
   onCancel?: () => void;
   busy?: boolean;
+  /** Keeps the confirm button disabled (e.g. until a name is typed). */
+  confirmDisabled?: boolean;
   children?: React.ReactNode;
 }) {
   const [internalOpen, setInternalOpen] = useState(false);
@@ -58,7 +61,7 @@ export function ConfirmDialog({
               </Button>
               <Button
                 variant="danger"
-                disabled={busy}
+                disabled={busy || confirmDisabled}
                 onClick={async () => {
                   if (!isControlled) setInternalBusy(true);
                   await onConfirm();

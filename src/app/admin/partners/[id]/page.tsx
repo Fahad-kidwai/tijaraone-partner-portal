@@ -6,6 +6,7 @@ import { getPartner, ServiceError } from "@/lib/partners/service";
 import { Card } from "@/components/ui/Card";
 import { InitialsAvatar } from "@/components/partners/PartnerTable";
 import { PartnerEditForm } from "@/components/partners/PartnerEditForm";
+import { DeletePartnerButton } from "@/components/partners/DeletePartnerButton";
 import { StageBadge } from "@/components/leads/StageBadge";
 import { serviceLabel } from "@/lib/services";
 
@@ -102,6 +103,21 @@ export default async function PartnerDetailPage({ params }: { params: { id: stri
             </table>
           </div>
         )}
+      </Card>
+      <Card className="mt-6 p-6 border-rose-100">
+        <h2 className="text-base font-extrabold text-rose-700">Danger zone</h2>
+        <p className="mt-1 text-sm text-slate-500">
+          Deleting removes this partner and all their clients for good, and frees their email and Partner ID for reuse.
+          To keep history, deactivate the partner instead.
+        </p>
+        <div className="mt-4">
+          <DeletePartnerButton
+            partnerId={partner.id}
+            name={partner.name}
+            partnerCode={partner.partnerCode}
+            clientCount={stats.totalLeads}
+          />
+        </div>
       </Card>
     </div>
   );

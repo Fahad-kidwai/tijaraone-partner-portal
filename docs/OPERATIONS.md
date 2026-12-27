@@ -45,10 +45,13 @@ made directly in the database with a manual audit event, after written CEO confi
    the correction event and the numbers are right. If the partner was over/underpaid, settle
    the difference outside the system and record that in the ticket reference.
 
-**Client tokens:** the CEO may delete an unpaid token in the app (`/admin/leads`). Paid tokens
-cannot be deleted (they stay as financial records; corrections remain developer-run above).
-Partners are never hard-deleted — deactivate only. Partner ID is set at creation (editable
-then) and cannot be changed afterwards.
+**Client tokens:** the CEO may delete a token in the app (`/admin/leads`), paid or unpaid; the
+deletion is permanent and its history goes with it. Export the Commissions CSV first if you need
+the payout record.
+**Partners:** the CEO can delete a partner in the app (partner page → Danger zone). This also
+deletes all their client tokens and OTP rows, and frees their email and Partner ID for reuse
+(typing the Partner ID is required when they have clients). Deactivate instead to keep history.
+Partner ID is set at creation (editable then) and cannot be changed afterwards.
 
 ## (c) Changing an email address
 

@@ -656,3 +656,9 @@ CEO creates all tokens after the client has agreed outside the portal; partners 
 2. CEO may hard-delete unpaid client tokens (`DELETE /api/admin/leads/:id`); PAID tokens locked (`LEAD_PAID_LOCKED`).
 3. `DeleteLeadButton` on Client Tokens list/detail only; partners remain deactivate-only.
 4. Migration: `20261117000000_drop_partner_code_seq` (DROP SEQUENCE only; not applied here).
+
+## v5 changes (2026-12-27)
+
+1. CEO may hard-delete a partner (`DELETE /api/admin/partners/:id`): removes the partner, all their tokens (events cascade) and their OTP rows in one transaction, freeing the email and Partner ID. CEO ids return 404.
+2. `DeletePartnerButton` in a Danger zone on the partner page; typing the Partner ID is required when the partner has clients. `ConfirmDialog` gained `confirmDisabled`.
+3. Docs corrected: paid tokens are deletable (since the lead DELETE no longer checks commission status). No schema change or migration.

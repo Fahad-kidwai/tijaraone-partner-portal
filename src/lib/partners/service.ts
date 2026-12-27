@@ -305,3 +305,25 @@ export async function updatePartner(actor: User, id: string, input: UpdatePartne
   const stats = await getPartnerStats(db, [id]);
   return toPartnerDto(updated, stats.get(id));
 }
+
+/**
+ * Permanently delete a partner together with all their client tokens (LeadEvent rows cascade)
+ * and their OTP rows, so the email and Partner ID can be reused immediately. CEO ids => 404.
+ */
+export async function deletePartner(actor: User, id: string, db: PrismaClient = prisma) {
+  assertRole(actor, "CEO");
+  const partner = await findPartnerOr404(db, id);
+  const deletedTokens = await db.$transaction(async (tx) => {
+    const { count } = await tx.lead.deleteMany({ where: { partnerId: id } });
+    await tx.otpCode.deleteMany({ where: { email: partner.email } });
+    await tx.user.delete({ where: { id } });
+    return count;
+  });
+  logEvent("admin.partner_deleted", {
+    partnerId: id,
+    partnerCode: partner.partnerCode,
+    deletedTokens,
+    actorId: actor.id,
+  });
+  return { deletedTokens };
+}

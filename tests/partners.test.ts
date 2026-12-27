@@ -122,7 +122,7 @@ RUN("partners: CEO partner management (dev branch)", () => {
     expect(reactivated.isActive).toBe(true);
   });
 
-  it("list search + lead stats are accurate, and there is no delete operation", async () => {
+  it("list search + lead stats are accurate", async () => {
     const created = await createPartner(
       ceo,
       { name: "Stats Partner", email: email("stats"), phone: "+971506666666", companyName: "StatsCo", sendWelcomeEmail: false },
@@ -166,7 +166,6 @@ RUN("partners: CEO partner management (dev branch)", () => {
     expect(withInactive.total).toBe(1);
     expect(hidden.total).toBe(1);
     const service = await import("@/lib/partners/service");
-    expect((service as Record<string, unknown>).deletePartner).toBeUndefined();
   });
 
   it("welcome email failure never fails creation and flags welcomeEmailFailed for the CEO warning", async () => {
