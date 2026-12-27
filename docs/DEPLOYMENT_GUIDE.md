@@ -45,7 +45,7 @@ false positive for ordinary config.
 **Mark as secret (Contains secret values = on):** only
 `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `SESSION_SECRET`, `OTP_PEPPER`, `RESEND_API_KEY`.
 
-**Do not mark as secret:** `APP_URL`, `EMAIL_DRIVER`, `EMAIL_FROM`, `CLIENT_IP_HEADER`,
+**Do not mark as secret:** `APP_URL`, `EMAIL_DRIVER`, `EMAIL_FROM`, `CLIENT_IP_HEADER`, `NEON_BRANCH`,
 `SECRETS_SCAN_OMIT_PATHS`, `SECRETS_SCAN_OMIT_KEYS`, and never set `SEED_CEO_*` on the host.
 
 `netlify.toml` in the repo already sets the omit helpers correctly. If you also
